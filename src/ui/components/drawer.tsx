@@ -18,14 +18,7 @@ interface DrawerProps {
   title?: string;
 }
 
-function Drawer({
-  open,
-  onClose,
-  children,
-  side = Sides.right,
-  classNames,
-  title,
-}: DrawerProps) {
+function Drawer({ open, onClose, children, side = Sides.right, classNames, title }: DrawerProps) {
   const labels = useBrucksLabels();
   useCloseOnBack(open, onClose);
   const returnFocus = useReturnFocus();
