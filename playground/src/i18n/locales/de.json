@@ -1,0 +1,397 @@
+{
+  "playground": {
+    "title": "Komponenten-Spielwiese",
+    "description": "Jede Komponente der UI Bibliothek auf einer eigenen Seite, mit einstellbaren Props. Änderungen wirken sofort und nutzen deine aktuellen Stil-Einstellungen.",
+    "preview": "Vorschau",
+    "props": "Props",
+    "code": "Code",
+    "close": "Schließen",
+    "demo_only": "Nur zu Demozwecken",
+    "milliseconds": "Millisekunden",
+    "aria": {
+      "demo_button": "Demo Button",
+      "demo_input": "Demo Eingabefeld",
+      "demo_textarea": "Demo Textfeld"
+    },
+    "nav": {
+      "title": "Komponenten",
+      "groups": {
+        "buttons": "Buttons",
+        "forms": "Formulare",
+        "display": "Anzeige",
+        "overlays": "Overlays",
+        "disclosure": "Aufklappbar",
+        "layout": "Layout",
+        "utilities": "Hilfsmittel",
+        "blocks": "Blocks"
+      }
+    },
+    "pager": {
+      "title": "Vorherige und nächste Komponente",
+      "previous": "Vorherige: {{name}}",
+      "next": "Nächste: {{name}}"
+    },
+    "card": {
+      "reset": "Zurücksetzen",
+      "copy": "Kopieren",
+      "copied": "Kopiert",
+      "crashed": "Diese Demo ist abgestürzt",
+      "crashed_hint": "Der Rest der Spielwiese funktioniert weiter. Zurücksetzen lädt diese Demo mit ihren Standard-Props neu."
+    },
+    "class_name": {
+      "placeholder": "Tailwind-Klassen",
+      "more": "Weitere Klassen-Props ({{number}})",
+      "built_in": "{{name}} (eingebaut)"
+    },
+    "uncontrolled_hint": "aus rendert es ungesteuert, mit defaultValue als Start",
+    "demos": {
+      "accordion": {
+        "description": "Geschlossene API über dem Radix Accordion. Allein ist die Wurzel auf ein einzelnes einklappbares Element festgelegt und rendert genau einen Abschnitt, in einer AccordionGroup wird es zu einem Element der Gruppe.",
+        "title": "Accordion Titel",
+        "subtitle": "Optionale zweite Zeile",
+        "children": "Alles, was als children übergeben wird, landet im einklappbaren Inhalt.",
+        "item": "Element {{number}}",
+        "favourite": "Favorit",
+        "heading_level_hint": "Ändert nur die Dokumentgliederung, nicht das Aussehen.",
+        "trailing": "Neu",
+        "sticky_hint": "Hält den Header fest, während sein Inhalt vorbeiscrollt. Gezeigt in einer Scrollbox."
+      },
+      "accordion_group": {
+        "description": "Eine Radix Wurzel um Accordion Children. size, duration und headingLevel gelten für jedes Child, das keine eigenen setzt, und klebende Header haften oben in der Scrollbox, während ihr Abschnitt vorbeiscrollt.",
+        "section": "Abschnitt {{number}}",
+        "own_size": "Setzt eine eigene size (sm), die size der Gruppe gilt hier nicht",
+        "line": "Abschnitt {{section}}, Zeile {{line}}",
+        "default_open_hint": "first öffnet nur den ersten Abschnitt. Wird nur beim Mounten gelesen.",
+        "sticky_offset_hint": "Eine Zahl ist px, alles andere wird als CSS übernommen, z. B. var(--rounded-primary).",
+        "collapsible_hint": "Nur bei single: ob der offene Abschnitt wieder zugehen kann.",
+        "controlled_hint": "übergibt value und onValueChange, damit die Buttons in der Vorschau alle Abschnitte öffnen oder schließen können",
+        "expand_all": "Alle öffnen",
+        "collapse_all": "Alle schließen",
+        "child_default_open_hint": "Nur an Abschnitt 4 gesetzt: Das eigene defaultOpen eines Childs schlägt das der Gruppe."
+      },
+      "alert_dialog": {
+        "description": "Radix Alert Dialog für eine Entscheidung, die man nicht rückgängig machen kann. Ein Klick daneben bewirkt nichts und Escape bricht ab, der Fokus startet auf Abbrechen, und unter dem xs Breakpoint teilen sich die beiden Buttons die volle Breite.",
+        "trigger": "Playlist löschen",
+        "title": "Diese Playlist löschen?",
+        "text": "Alle 42 Songs verlassen die Playlist. Das kann man nicht rückgängig machen.",
+        "action": "Löschen",
+        "cancel": "Abbrechen"
+      },
+      "app_icon": {
+        "description": "Rendert ein Hugeicons Element als svg, oder einen Mask URL String als Span, der auf dieses Bild maskiert ist. Eine Mask hat keine eigene Größe und nimmt ihre Farbe von bg-*, gib ihr also eine Größenklasse.",
+        "decorative_hint": "Aus entfernt nur aria-hidden. AppIcon hat keine label Prop, das Icon hat also weiterhin keinen Namen."
+      },
+      "back_stack": {
+        "description": "brucks führt einen Stapel offener Overlays. Modal, Drawer, AlertDialog, Popover und Select legen sich selbst darauf, useCloseOnBack ergänzt alles andere, und closeTopmost() schließt das zuletzt geöffnete. Tooltip und Toast liegen nicht auf dem Stapel.",
+        "key": "simuliert die Android Zurück-Taste: Sie schließt das zuletzt geöffnete Overlay.",
+        "open_stack": "Stapel öffnen",
+        "custom_overlay": "Eigenes Overlay",
+        "custom_overlay_body": "Ein einfaches div, kein Dialog. useCloseOnBack hat es auf den Stapel gelegt, also schließt es Backspace auch.",
+        "layer": "Ebene {{number}}: {{name}}",
+        "layer_body": "Drück Backspace: Die oberste Ebene schließt zuerst."
+      },
+      "button": {
+        "description": "Einfaches button Element mit cva Varianten. `asChild` tauscht das Element gegen einen Radix Slot, damit die Styles auf seinem Child landen: hier ein Link, der keinen disabled Zustand hat.",
+        "children": "Klick mich",
+        "data_icon_hint": "Kommt ans svg des Icons. Der Button verkleinert sein Padding auf dieser Seite.",
+        "variants_hint": "Der Klassen-String, den Button rendert. className kommt zuletzt und cn löst Konflikte auf, rounded-primary ersetzt also rounded-secondary."
+      },
+      "checkbox": {
+        "description": "Radix Checkbox mit eingebautem Haken-Indikator. Reicht jede Radix Prop direkt durch, inklusive des indeterminate Zustands.",
+        "label": "Bedingungen akzeptieren"
+      },
+      "chip": {
+        "description": "Inline Label Span. Das optionale Icon läuft über AppIcon und nimmt daher ein Hugeicons Element oder eine Mask URL, und prefix steht direkt vor dem Text. Die Klassen gibt es auch als chip Rezept.",
+        "recipe": "Das chip Rezept auf einem beliebigen Element, hier einem Link:"
+      },
+      "collapsible": {
+        "description": "Radix Collapsible mit Chevron Trigger. Mit collapsedHeight schließt es nie ganz: Es blitzt in dieser Höhe hervor und scrollt, und beim Öffnen wird die echte Höhe des Inhalts gemessen.",
+        "title": "Setlist anzeigen",
+        "trigger": "Dein eigener Trigger",
+        "open_hint": "uncontrolled lässt open weg. true oder false steuern es, und Umschalten schreibt über onOpenChange zurück.",
+        "trigger_hint": "Ersetzt Titel und Chevron. Er sitzt im Trigger Button, also keine interaktiven Children.",
+        "default_open_hint": "Nur ohne Steuerung. Wird beim Mounten gelesen.",
+        "peek_hint": "übergibt collapsedHeight, damit der geschlossene Zustand hervorblitzt statt zu verschwinden",
+        "collapsed_height_hint": "Tailwind Spacing Einheiten. 0 blitzt trotzdem hervor: Nur Weglassen schließt ganz."
+      },
+      "drawer": {
+        "description": "Radix Dialog in einem einfahrenden Panel. Nur kontrolliert: Es nimmt open plus onClose und hat keinen eigenen Trigger.",
+        "trigger": "Drawer öffnen",
+        "title": "Drawer Inhalt",
+        "body": "Die title Prop benennt den Dialog nur für Screenreader, alles Sichtbare liegt also bei den Children.",
+        "title_hint": "Nur für Screenreader. Leer fällt auf das Menü Label zurück."
+      },
+      "fab": {
+        "description": "Schwebender Action Button. Die unteren Positionen sind fixed, und die Vorschau-Box darunter ist ihr Containing Block, daher haftet er an der Ecke der Box statt an der des Viewports. inline bleibt im normalen Fluss.",
+        "aria_label": "Spiel hinzufügen",
+        "as_child_hint": "Legt die Styles auf einen Link statt auf einen Button.",
+        "variants_hint": "Der Klassen-String, den Fab zusammenführt. className kommt zuletzt, eine z-* Ebene wie z-dialog oder z-10 ersetzt also z-fab."
+      },
+      "footer": {
+        "description": "Die Leiste am Ende der Seite, ihr Text in der Zierschrift der App aus className. Sticky heftet sie unten an die scrollende Box, hier die Box darunter. Die Fußzeile der Spielwiese ist auch eine.",
+        "text": "Spickzettel",
+        "sticky_hint": "An: bleibt unten in der scrollenden Box. Aus: steht nach dem Inhalt.",
+        "region": "Scrollende Box",
+        "line": "Zeile {{number}}"
+      },
+      "form": {
+        "description": "Radix Form Bausteine. FormControl wird mit asChild verwendet, damit der native Validitätszustand FormMessage steuert, ganz ohne Validierungsbibliothek. Eine match Funktion ergänzt eine eigene Regel, hier eine, die example.com Adressen ablehnt.",
+        "label": "E-Mail",
+        "required": "Dieses Feld ist erforderlich",
+        "type_mismatch": "Gib eine gültige E-Mail-Adresse ein",
+        "taken": "Diese Adresse ist bereits vergeben",
+        "submit": "Absenden",
+        "placeholder": "du@seite.de",
+        "example_domain": "Nimm eine echte Adresse, example.com ist nur für Beispiele"
+      },
+      "header": {
+        "description": "Die Leiste oben auf der Seite: ein Titel in der Zierschrift der App, der mit Auslassungspunkten endet, wenn er zu lang ist, ein Icon-Button fürs Menü und Platz für einen Zurück-Link vor dem Titel und eine Navigation danach. Die Kopfzeile der Spielwiese ist auch eine.",
+        "title": "Spickzettel",
+        "heading_hint": "An: der Titel ist die h1 der Seite, für eine Kopfzeile, die die Seite benennt.",
+        "leading_hint": "Ein Zurück-Link vor dem Titel.",
+        "nav_hint": "Eine Navigation zwischen Titel und Aktion.",
+        "nav": "Navigation der Kopfzeile",
+        "back": "Zurück"
+      },
+      "home_card": {
+        "description": "Eine Karte, die zu einem Bereich der App führt. Mit asChild legt sie ihren Inhalt in den eigenen Link der App (in den Apps Nexts Link), ohne ist die Karte ein Button.",
+        "title": "Übersicht",
+        "text": "Deine Statistik auf einen Blick.",
+        "badge": "Neu",
+        "media": "12 Stapel · 3 Spiele",
+        "as_child_hint": "An: die Karte ist das <a>, das sie als Kind bekommt. Aus: ein Button, der onClick zählt."
+      },
+      "input": {
+        "description": "Einfaches input Element mit cva Varianten. Seine size Prop ist die Variantenskala, nicht das native size Attribut, das sie überdeckt.",
+        "placeholder": "Schreib etwas"
+      },
+      "labels": {
+        "description": "BrucksProvider gibt den Komponenten ihre aria Labels, mit englischen Standardwerten. Die Spielwiese befüllt sie aus ihren Übersetzungen, daher ändert der Wechsel auf Deutsch die rechte Spalte. Ein verschachtelter Provider ergänzt die Standardwerte, nicht den Provider um ihn herum.",
+        "key": "Label",
+        "outer": "Provider der Spielwiese, aus i18n befüllt",
+        "nested": "Verschachtelter Provider: nur close ist gesetzt",
+        "close_override": "Ausblenden",
+        "close_hint": "Wird an einem verschachtelten BrucksProvider gesetzt. Alle anderen Labels darin fallen auf Englisch zurück.",
+        "modal_trigger": "Modal darin öffnen",
+        "modal_body": "Der Dialog heißt „{{dialog}}“ und sein Schließen-Button „{{close}}“."
+      },
+      "loader": {
+        "description": "Animierte Balken aus einem einfachen Stylesheet. Gibt geschlossen null zurück, label ist sein Status für Screenreader, und onClick tauscht den Wrapper gegen einen Button. Die Vorschau-Box darunter ist ein Containing Block, daher deckt ein fullScreen Loader die Box statt der Seite ab.",
+        "label": "Setlist wird geladen",
+        "label_hint": "Status für Screenreader, in der Sprache der Seite angesagt. Leer heißt brucks' englisches „Loading“.",
+        "on_click_hint": "Macht den Wrapper zu einem Button. Hier schließt ein Klick den Loader."
+      },
+      "modal": {
+        "description": "Radix-Dialog, zentriert in einem abgedunkelten Overlay. Nur kontrolliert: nimmt open und onClose, hält den Fokus fest und gibt ihn beim Schließen zurück.",
+        "trigger": "Modal öffnen",
+        "title": "Modal Inhalt",
+        "body": "Ein Klick auf das Overlay außerhalb des Panels schließt es, Escape ebenso.",
+        "title_hint": "Name für Screenreader. Leer fällt auf das dialog Label zurück.",
+        "nested_trigger": "Noch ein Modal öffnen",
+        "nested_title": "Modal Ebene {{level}}",
+        "nested_body": "In das darunterliegende verschachtelt, daher zeigt sein Schließen-Icon die Tiefe.",
+        "popover_trigger": "Popover öffnen",
+        "popover_body": "Popover- und Select-Inhalte liegen über dem Modal. Backspace schließt sie zuerst.",
+        "select_label": "Genre",
+        "select_placeholder": "Wähl ein Genre"
+      },
+      "note": {
+        "description": "Akzentpanel mit eingefärbtem linken Rand. Bewusst nur Text, es kann also kein Markup aufnehmen.",
+        "text": "Notes nehmen eine text Prop, keine children."
+      },
+      "popover": {
+        "description": "Der Trigger ist eine Prop, kein Child, und wird mit asChild gerendert. Nur unkontrolliert, per Portal, fixiert auf sideOffset 8 mit align end.",
+        "trigger": "Popover öffnen",
+        "body": "Hier kann alles rein. Der Slot für den Schließen-Button sitzt über den children.",
+        "title": "Genres",
+        "use_close_button_hint": "Die Kopfzeile mit dem X. Ein title zeigt sie auch.",
+        "picked": "Gewählt: {{genre}}",
+        "nothing_picked": "Noch nichts gewählt"
+      },
+      "progress": {
+        "description": "Radix Fortschrittsbalken, nur zur Anzeige. Der Wert wird auf 0 bis max begrenzt, ein Wert außerhalb fixiert den Balken also, statt von Radix verworfen zu werden. Ein max von 0 oder weniger fällt auf 1 zurück.",
+        "aria_label": "Upload-Fortschritt"
+      },
+      "radio_group": {
+        "description": "Radix Radio Group mit im Item eingebautem Punkt-Indikator. Komponiert: Die Wurzel liefert nur Layout und Roving Focus.",
+        "vinyl": "Vinyl",
+        "cassette": "Kassette",
+        "cd": "CD",
+        "label": "Format"
+      },
+      "scroll_area": {
+        "description": "Radix Scroll Area mit einer gestylten Scrollbar für ihre Achse. Eine horizontale macht aus dem vertikalen Mausrad seitliches Scrollen und gibt das Rad an beiden Enden an die Seite zurück.",
+        "orientation_hint": "Auch die Achse, die scrollt: Radix scrollt nur Achsen mit Scrollbar. Ein ScrollBar Child ergänzt die andere.",
+        "type_hint": "Wann die Scrollbar erscheint. Auf Touchscreens ist sie so oder so versteckt.",
+        "paragraph": "Absatz {{number}}: Scroll weiter für den Rest.",
+        "scroll_bar_hint": "Nur vertikal: Ein horizontales ScrollBar Child ergänzt die zweite Achse."
+      },
+      "scroll_to_top_fab": {
+        "description": "Ein Fab, der seinen nächsten scrollenden Vorfahren (hier die Box darunter) nach oben scrollt. Er blendet sich ein, sobald dieser screensBeforeVisible Box-Höhen gescrollt ist. inline bleibt im Fluss und ist immer sichtbar.",
+        "screens_hint": "In Höhen der scrollenden Box. Bei 0 erscheint er, sobald die Box scrollt.",
+        "region": "Scrollende Box",
+        "line": "Zeile {{number}}"
+      },
+      "select": {
+        "description": "Geschlossene API über dem Radix Select: Items kommen aus einem options Array statt aus children. Die keyboard Variante macht aus dem Dropdown eine Keycap Liste.",
+        "placeholder": "Genre wählen",
+        "label": "Genre"
+      },
+      "separator": {
+        "description": "Radix Separator, standardmäßig dekorativ, daher bleibt er aus dem Accessibility-Baum, solange decorative nicht ausgeschaltet ist. Ein vertikaler braucht ein Elternelement mit fester Höhe.",
+        "before": "davor",
+        "after": "danach",
+        "decorative_hint": "Aus gibt role=separator. Nur der Accessibility-Baum ändert sich."
+      },
+      "slider": {
+        "description": "Nur kontrolliert. Die Anzahl der Thumbs ergibt sich aus der Länge des Wert-Tupels, und minStepsBetweenThumbs ist auf 1 fixiert, damit sich ein Bereich nicht selbst kreuzen kann.",
+        "label": "Lautstärke",
+        "label_hint": "Screenreader-Name für jeden Thumb ohne eigenen thumbLabels Eintrag.",
+        "thumb_labels": "Minimum, Maximum",
+        "thumb_labels_hint": "Kommaliste, ein Screenreader-Name pro Thumb. Nur bei zwei Thumbs.",
+        "steps_hint": "Kommaliste der Stufen. Ungleiche Abstände werden auf der Spur gleichmäßig verteilt. Weniger als zwei Zahlen fallen auf den Standard zurück."
+      },
+      "sortable_list": {
+        "description": "Drag-and-drop Liste auf Basis von dnd-kit, generisch über allem mit einer id. Items sind eine Render Prop, und onChange bekommt das bereits sortierte Array.",
+        "item_label_hint": "Benennt das Element in der Ansage beim Umsortieren. Ist es aus, nimmt die Ansage die id.",
+        "keyboard": "Tastatur: Griff fokussieren, Leertaste oder Enter hebt an, die Pfeile bewegen, Leertaste oder Enter legt ab, Escape bricht ab."
+      },
+      "switch": {
+        "description": "Radix Switch mit eingebautem Thumb. Feste Größe, keine Varianten, und die aktive Spur nimmt den aktuellen Akzent an.",
+        "label": "Zufallswiedergabe"
+      },
+      "tabs": {
+        "description": "Radix Tabs, komponiert aus List, Triggern und Content. Manuelle Aktivierung heißt, Pfeiltasten verschieben den Fokus, ohne das Panel zu wechseln, bis Enter oder Leertaste kommt.",
+        "bands": "Bands",
+        "stages": "Bühnen",
+        "vendors": "Stände",
+        "panel": "Panel für {{name}}",
+        "disabled_hint": "Deaktiviert den dritten Trigger. brucks hat dafür noch keinen disabled Style.",
+        "list": "Festivalbereiche"
+      },
+      "textarea": {
+        "description": "Einfaches textarea mit demselben Vokabular für variant und size wie Input. Die size Skala setzt eine Mindesthöhe, die Box wächst also weiter mit rows.",
+        "placeholder": "Rezension schreiben"
+      },
+      "toast": {
+        "description": "Kontrollierter Radix Toast, der pro Instanz seinen eigenen Provider und Viewport mitbringt und in den Body portalt. Nach rechts wischen zum Schließen.",
+        "trigger": "Toast anzeigen",
+        "text": "Änderungen gespeichert",
+        "duration_hint": "0 = bis zum Schließen"
+      },
+      "toggle": {
+        "description": "Radix Toggle. Die icon Prop ist erforderlich, es rendert also immer eines, und children werden zum optionalen Label dahinter.",
+        "children": "Netzschalter"
+      },
+      "toggle_group": {
+        "description": "Teilt die Toggle Varianten und schiebt sie über Context an seine Items. Die type Prop ändert die Form von value, single und multiple sind deshalb getrennte Zweige.",
+        "football": "Football",
+        "hockey": "Eishockey",
+        "baseball": "Baseball",
+        "aria_label": "Sportarten",
+        "item_disabled_hint": "Deaktiviert nur das dritte Element.",
+        "last_item_variant_hint": "variant pro Element, überschreibt die der Gruppe. inherit lässt es weg."
+      },
+      "tooltip": {
+        "description": "Bringt pro Instanz seinen eigenen Provider mit, bei 200ms Verzögerung. Der Trigger fokussiert sich beim Klick selbst, damit der Tooltip auch per Touch erreichbar ist.",
+        "trigger": "Zeig auf mich",
+        "content": "Tooltips nehmen children als ihren Inhalt"
+      }
+    }
+  },
+  "ariaLabels": {
+    "close_menu": "Menü schließen",
+    "open_settings_page": "Einstellungsseite öffnen",
+    "switch_to_dark_mode": "In den Dunkelmodus wechseln",
+    "switch_to_light_mode": "In den Hellmodus wechseln",
+    "language": "Sprache {{language}}",
+    "accent": "Akzent {{accent}}",
+    "close": "Schließen",
+    "menu": "Menü",
+    "dialog": "Dialog",
+    "skip_to_content": "Zum Inhalt springen",
+    "drag_to_reorder": "Zum Umsortieren ziehen",
+    "reorder_announcement": "{{item}} auf Position {{position}} von {{total}} verschoben",
+    "rounded_primary": "Primäre Ecken {{rounded}}",
+    "rounded_secondary": "Sekundäre Ecken {{rounded}}",
+    "reset_rounded_primary": "Primäre Ecken zurücksetzen",
+    "reset_rounded_secondary": "Sekundäre Ecken zurücksetzen",
+    "menu_side_left": "Menü von links öffnen",
+    "menu_side_right": "Menü von rechts öffnen",
+    "zoom": "Zoom {{size}} Pixel",
+    "reset_zoom": "Zoom zurücksetzen",
+    "notification": "Benachrichtigung",
+    "notifications": "Benachrichtigungen ({hotkey})",
+    "drag_instructions": "Drück die Leertaste oder Enter, um ein Element anzuheben. Beweg es mit den Pfeiltasten und drück die Leertaste oder Enter erneut, um es abzulegen, oder Escape, um abzubrechen.",
+    "scroll_to_top": "Zurück nach oben scrollen"
+  },
+  "language": {
+    "en": "Englisch",
+    "de": "Deutsch"
+  },
+  "settings": {
+    "title": "Einstellungen",
+    "style": "Stil",
+    "theme": "Erscheinungsbild",
+    "dark": "Dunkelmodus",
+    "light": "Hellmodus",
+    "system": "System",
+    "accent": "Akzent",
+    "red": "Rot",
+    "orange": "Orange",
+    "amber": "Bernstein",
+    "yellow": "Gelb",
+    "lime": "Limette",
+    "green": "Grün",
+    "emerald": "Smaragd",
+    "teal": "Türkis",
+    "cyan": "Cyan",
+    "sky": "Himmelblau",
+    "blue": "Blau",
+    "indigo": "Indigo",
+    "violet": "Violett",
+    "purple": "Lila",
+    "fuchsia": "Fuchsia",
+    "pink": "Pink",
+    "rose": "Rosa",
+    "slate": "Schiefer",
+    "gray": "Grau",
+    "zinc": "Zink",
+    "neutral": "Neutral",
+    "stone": "Stein",
+    "mauve": "Mauve",
+    "olive": "Olive",
+    "mist": "Nebel",
+    "taupe": "Taupe",
+    "eagle": "Adler",
+    "kelly": "Kelly",
+    "flyer": "Flyer",
+    "phantom": "Phantom",
+    "phillie": "Phillie",
+    "maroon": "Bordeaux",
+    "sixer": "Sixer",
+    "language": "Sprache",
+    "roundedPrimary": "Primäre Ecken",
+    "roundedSecondary": "Sekundäre Ecken",
+    "menuSide": "Menüseite",
+    "zoom": "Zoom",
+    "highContrast": "Hoher Kontrast",
+    "on": "An",
+    "off": "Aus",
+    "side": {
+      "left": "Links",
+      "right": "Rechts"
+    },
+    "rounded": {
+      "none": "Keine",
+      "xs": "Sehr klein",
+      "sm": "Klein",
+      "md": "Mittel",
+      "lg": "Groß",
+      "xl": "Sehr groß",
+      "2xl": "2X groß",
+      "3xl": "3X groß",
+      "4xl": "4X groß"
+    }
+  }
+}

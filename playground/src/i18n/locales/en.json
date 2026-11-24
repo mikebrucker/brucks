@@ -1,0 +1,397 @@
+{
+  "playground": {
+    "title": "Component Playground",
+    "description": "Every component in the UI library, each on its own page with adjustable props. Changes apply live and use your current style settings.",
+    "preview": "Preview",
+    "props": "Props",
+    "code": "Code",
+    "close": "Close",
+    "demo_only": "Demo purposes only",
+    "milliseconds": "Milliseconds",
+    "aria": {
+      "demo_button": "Demo button",
+      "demo_input": "Demo input",
+      "demo_textarea": "Demo textarea"
+    },
+    "nav": {
+      "title": "Components",
+      "groups": {
+        "buttons": "Buttons",
+        "forms": "Forms",
+        "display": "Display",
+        "overlays": "Overlays",
+        "disclosure": "Disclosure",
+        "layout": "Layout",
+        "utilities": "Utilities",
+        "blocks": "Blocks"
+      }
+    },
+    "pager": {
+      "title": "Previous and next component",
+      "previous": "Previous: {{name}}",
+      "next": "Next: {{name}}"
+    },
+    "card": {
+      "reset": "Reset",
+      "copy": "Copy",
+      "copied": "Copied",
+      "crashed": "This demo crashed",
+      "crashed_hint": "The rest of the playground keeps working. Reset remounts this demo with its default props."
+    },
+    "class_name": {
+      "placeholder": "Tailwind classes",
+      "more": "More class props ({{number}})",
+      "built_in": "built-in {{name}}"
+    },
+    "uncontrolled_hint": "off renders it uncontrolled, starting from defaultValue",
+    "demos": {
+      "accordion": {
+        "description": "Closed API over the Radix accordion. On its own the root is fixed to a single collapsible item, so it renders exactly one section; inside an AccordionGroup it becomes one item of the group's root.",
+        "title": "Accordion title",
+        "subtitle": "Optional second line",
+        "children": "Anything passed as children renders inside the collapsible content.",
+        "item": "Item {{number}}",
+        "favourite": "Favourite",
+        "heading_level_hint": "Only changes the document outline, not the look.",
+        "trailing": "New",
+        "sticky_hint": "Pins the header while its content scrolls by. Shown in a scroll box."
+      },
+      "accordion_group": {
+        "description": "One Radix root around Accordion children. size, duration and headingLevel cascade to every child that doesn't set its own, and sticky headers pin to the top of the scroll box while their section scrolls by.",
+        "section": "Section {{number}}",
+        "own_size": "Sets its own size (sm), so the group's size skips it",
+        "line": "Section {{section}}, line {{line}}",
+        "default_open_hint": "first opens only the first section. Read on mount only.",
+        "sticky_offset_hint": "A number is px, anything else is used as CSS, e.g. var(--rounded-primary).",
+        "collapsible_hint": "single only: whether the open section can close again.",
+        "controlled_hint": "passes value and onValueChange, so the Expand all and Collapse all buttons in the preview can open or close every section",
+        "expand_all": "Expand all",
+        "collapse_all": "Collapse all",
+        "child_default_open_hint": "Set on section 4 only: a child's own defaultOpen beats the group's."
+      },
+      "alert_dialog": {
+        "description": "Radix alert dialog for a decision that can't be undone. A click beside it does nothing and Escape cancels, focus starts on Cancel, and below the xs breakpoint the two buttons split the full width.",
+        "trigger": "Delete playlist",
+        "title": "Delete this playlist?",
+        "text": "All 42 songs leave the playlist. This can't be undone.",
+        "action": "Delete",
+        "cancel": "Cancel"
+      },
+      "app_icon": {
+        "description": "Renders a Hugeicons element as an svg, or a mask url string as a span masked to that image. A mask has no size of its own and takes its colour from bg-*, so give it a size class.",
+        "decorative_hint": "Off only drops aria-hidden. AppIcon has no label prop, so the icon still has no name."
+      },
+      "back_stack": {
+        "description": "brucks keeps one stack of open overlays. Modal, Drawer, AlertDialog, Popover and Select put themselves on it, useCloseOnBack adds anything else, and closeTopmost() closes the one opened last. Tooltip and Toast are not on the stack.",
+        "key": "simulates the Android back button: it closes the overlay opened last.",
+        "open_stack": "Open a stack",
+        "custom_overlay": "Custom overlay",
+        "custom_overlay_body": "A plain div, not a dialog. useCloseOnBack put it on the stack, so Backspace closes it too.",
+        "layer": "Layer {{number}}: {{name}}",
+        "layer_body": "Press Backspace: the top layer closes first."
+      },
+      "button": {
+        "description": "Plain button element with cva variants. `asChild` swaps the element for a Radix Slot, so the styles land on its child instead: here a link, which has no disabled state.",
+        "children": "Click me",
+        "data_icon_hint": "Goes on the icon's svg. The button trims its padding on that side.",
+        "variants_hint": "The class string Button renders. className comes last and cn resolves conflicts, so rounded-primary replaces rounded-secondary."
+      },
+      "checkbox": {
+        "description": "Radix checkbox with the tick indicator baked in. Passes every Radix prop straight through, including the indeterminate state.",
+        "label": "Accept the terms"
+      },
+      "chip": {
+        "description": "Inline label span. The optional icon goes through AppIcon, so it takes a Hugeicons element or a mask url, and prefix renders right before the text. Its classes are also exported as the chip recipe.",
+        "recipe": "The chip recipe on any element, here a link:"
+      },
+      "collapsible": {
+        "description": "Radix collapsible with a chevron trigger. With collapsedHeight it never closes fully: it peeks at that height and scrolls, and opening measures the content's real height.",
+        "title": "Show the setlist",
+        "trigger": "Your own trigger",
+        "open_hint": "uncontrolled leaves open out. true or false control it, and toggling writes back through onOpenChange.",
+        "trigger_hint": "Replaces the title and the chevron. It sits inside the trigger button, so no interactive children.",
+        "default_open_hint": "Only while uncontrolled. Read on mount.",
+        "peek_hint": "passes collapsedHeight, so the closed state peeks instead of hiding",
+        "collapsed_height_hint": "Tailwind spacing units. 0 is still a peek: only leaving it out closes fully."
+      },
+      "drawer": {
+        "description": "Radix dialog in a slide-in panel. Controlled only: it takes open plus onClose and has no trigger of its own.",
+        "trigger": "Open drawer",
+        "title": "Drawer content",
+        "body": "The title prop names the dialog for screen readers only, so anything visible is up to the children.",
+        "title_hint": "Screen reader only. Empty falls back to the menu label."
+      },
+      "fab": {
+        "description": "Floating action button. The bottom positions are fixed, and the preview box below is their containing block, so it pins to the box corner instead of the viewport corner. inline stays in the normal flow.",
+        "aria_label": "Add a game",
+        "as_child_hint": "Puts the styles on a link instead of a button.",
+        "variants_hint": "The class string Fab merges. className comes last, so a z-* layer like z-dialog or z-10 replaces z-fab."
+      },
+      "footer": {
+        "description": "The bar at the end of the page, with its text in the app's display font from className. Sticky pins it to the bottom of the scrolling box, here the box below. The playground's own footer is one too.",
+        "text": "Cheat sheets",
+        "sticky_hint": "On: stays at the bottom of the scrolling box. Off: sits after the content.",
+        "region": "Scrolling box",
+        "line": "Line {{number}}"
+      },
+      "form": {
+        "description": "Radix form parts. FormControl is used with asChild so the native validity state drives FormMessage without any validation library. A match function adds a custom rule, here one that rejects example.com addresses.",
+        "label": "Email",
+        "required": "This field is required",
+        "type_mismatch": "Enter a valid email address",
+        "taken": "That address is already taken",
+        "submit": "Submit",
+        "placeholder": "you@site.dev",
+        "example_domain": "Use a real address, example.com is only for examples"
+      },
+      "header": {
+        "description": "The bar on top of the page: a title in the app's display font that ends in an ellipsis when it is too long, an icon button for the menu, and room for a back link before the title and a nav after it. The playground's own header is one too.",
+        "title": "Cheat sheets",
+        "heading_hint": "On: the title is the page's h1, for a header that names the page.",
+        "leading_hint": "A back link before the title.",
+        "nav_hint": "A nav between the title and the action.",
+        "nav": "Header navigation",
+        "back": "Back"
+      },
+      "home_card": {
+        "description": "A card linking to a section of the app. With asChild it puts its content inside the app's own link (Next's Link in the apps), without it the card is a button.",
+        "title": "Dashboard",
+        "text": "Your stats at a glance.",
+        "badge": "New",
+        "media": "12 decks · 3 games",
+        "as_child_hint": "On: the card is the <a> child it gets. Off: a button that counts onClick."
+      },
+      "input": {
+        "description": "Plain input element with cva variants. Its size prop is the variant scale, not the native size attribute, which it shadows.",
+        "placeholder": "Type something"
+      },
+      "labels": {
+        "description": "BrucksProvider hands the components their aria labels, with English defaults. The playground maps them from its translations, so switching to German changes the right column. A nested provider merges with the defaults, not with the provider around it.",
+        "key": "Label",
+        "outer": "The playground's provider, mapped from i18n",
+        "nested": "Nested provider: only close is set",
+        "close_override": "Dismiss",
+        "close_hint": "Set on a nested BrucksProvider. Every other label in there falls back to English.",
+        "modal_trigger": "Open a modal inside it",
+        "modal_body": "The dialog is named “{{dialog}}” and its close button is labelled “{{close}}”."
+      },
+      "loader": {
+        "description": "Animated bars from a plain stylesheet. Returns null while closed, label is its screen reader status, and passing onClick swaps the wrapper for a button. The preview box below is a containing block, so a fullScreen loader covers the box instead of the page.",
+        "label": "Loading the setlist",
+        "label_hint": "Screen reader status, announced in the page's language. Empty means brucks's English “Loading”.",
+        "on_click_hint": "Turns the wrapper into a button. Here a click closes the loader."
+      },
+      "modal": {
+        "description": "Radix dialog centred in a dimmed overlay. Controlled only: it takes open plus onClose, traps focus while it is up, and restores focus on close.",
+        "trigger": "Open modal",
+        "title": "Modal content",
+        "body": "Clicking the overlay outside the panel closes it, and so does Escape.",
+        "title_hint": "Screen reader name. Empty falls back to the dialog label.",
+        "nested_trigger": "Open another modal",
+        "nested_title": "Modal level {{level}}",
+        "nested_body": "Nested inside the one below, so its close icon shows the depth.",
+        "popover_trigger": "Open a popover",
+        "popover_body": "Popover and Select content sit above the modal. Backspace closes them first.",
+        "select_label": "Genre",
+        "select_placeholder": "Pick a genre"
+      },
+      "note": {
+        "description": "Accent panel with a themed left border. Text only by design, so it cannot hold markup.",
+        "text": "Notes take a text prop, not children."
+      },
+      "popover": {
+        "description": "The trigger is a prop, not a child, and is rendered with asChild. Uncontrolled only, portalled, pinned to sideOffset 8 with align end.",
+        "trigger": "Open popover",
+        "body": "Anything can go in here. The close button slot sits above the children.",
+        "title": "Genres",
+        "use_close_button_hint": "The header row with the X. A title shows it too.",
+        "picked": "Picked: {{genre}}",
+        "nothing_picked": "Nothing picked yet"
+      },
+      "progress": {
+        "description": "Radix progress bar, display only. The value is clamped into 0 to max, so an out-of-range value pins the bar instead of Radix dropping it. A max of 0 or below falls back to 1.",
+        "aria_label": "Upload progress"
+      },
+      "radio_group": {
+        "description": "Radix radio group with the dot indicator baked into the item. Composed: the root only supplies layout and roving focus.",
+        "vinyl": "Vinyl",
+        "cassette": "Cassette",
+        "cd": "CD",
+        "label": "Format"
+      },
+      "scroll_area": {
+        "description": "Radix scroll area with one styled scrollbar for its axis. A horizontal one turns a vertical mouse wheel into sideways scrolling, and gives the wheel back to the page at either end.",
+        "orientation_hint": "Also the axis that scrolls: Radix only scrolls axes with a scrollbar. A ScrollBar child adds the other one.",
+        "type_hint": "When the scrollbar shows. It is hidden on touch screens either way.",
+        "paragraph": "Paragraph {{number}}: keep scrolling for the rest.",
+        "scroll_bar_hint": "Vertical only: a horizontal ScrollBar child adds the second axis."
+      },
+      "scroll_to_top_fab": {
+        "description": "A Fab that scrolls its nearest scrolling ancestor (here the box below) back to the top. It fades in once that has scrolled screensBeforeVisible box heights. inline stays in the flow and is always shown.",
+        "screens_hint": "In heights of the scrolling box. 0 shows it as soon as the box scrolls.",
+        "region": "Scrolling box",
+        "line": "Line {{number}}"
+      },
+      "select": {
+        "description": "Closed API over the Radix select: items come from an options array rather than children. The keyboard variant turns the dropdown into a keycap list.",
+        "placeholder": "Pick a genre",
+        "label": "Genre"
+      },
+      "separator": {
+        "description": "Radix separator, decorative by default, so it stays out of the accessibility tree unless decorative is turned off. A vertical one needs a parent with a resolved height.",
+        "before": "before",
+        "after": "after",
+        "decorative_hint": "Off gives role=separator. Only the accessibility tree changes."
+      },
+      "slider": {
+        "description": "Controlled only. The thumb count comes from the length of the value tuple, and minStepsBetweenThumbs is pinned to 1 so a range cannot cross itself.",
+        "label": "Volume",
+        "label_hint": "Screen reader name for every thumb without its own thumbLabels entry.",
+        "thumb_labels": "Minimum, Maximum",
+        "thumb_labels_hint": "Comma list, one screen reader name per thumb. Two thumbs only.",
+        "steps_hint": "Comma list of stops. Uneven gaps are spaced evenly on the track. Fewer than two numbers fall back to the default."
+      },
+      "sortable_list": {
+        "description": "Drag and drop list on dnd-kit, generic over anything with an id. Items are a render prop, and onChange receives the already reordered array.",
+        "item_label_hint": "Names the item in the reorder announcement. Off, the announcement uses the id.",
+        "keyboard": "Keyboard: focus a handle, Space or Enter picks it up, the arrows move it, Space or Enter drops it, Escape cancels."
+      },
+      "switch": {
+        "description": "Radix switch with the thumb baked in. Fixed size, no variants, and the checked track picks up the current accent.",
+        "label": "Shuffle"
+      },
+      "tabs": {
+        "description": "Radix tabs, composed from list, triggers and content. Manual activation means arrow keys move focus without switching panel until Enter or Space.",
+        "bands": "Bands",
+        "stages": "Stages",
+        "vendors": "Vendors",
+        "panel": "Panel for {{name}}",
+        "disabled_hint": "Disables the third trigger. brucks has no disabled style for it yet.",
+        "list": "Festival sections"
+      },
+      "textarea": {
+        "description": "Plain textarea with the same variant and size vocabulary as Input. The size scale sets a min height, so the box still grows with rows.",
+        "placeholder": "Write a review"
+      },
+      "toast": {
+        "description": "Controlled Radix toast that ships its own provider and viewport per instance and portals to the body. Swipe it right to dismiss.",
+        "trigger": "Show toast",
+        "text": "Saved your changes",
+        "duration_hint": "0 = until closed"
+      },
+      "toggle": {
+        "description": "Radix toggle. The icon prop is required, so it always renders one, and children become an optional label after it.",
+        "children": "Power"
+      },
+      "toggle_group": {
+        "description": "Shares the toggle variants and pushes them to its items through context. The type prop changes the shape of value, so single and multiple are separate branches.",
+        "football": "Football",
+        "hockey": "Hockey",
+        "baseball": "Baseball",
+        "aria_label": "Sports",
+        "item_disabled_hint": "Disables the third item only.",
+        "last_item_variant_hint": "Per-item variant, overrides the group's. inherit leaves it out."
+      },
+      "tooltip": {
+        "description": "Ships its own provider per instance at a 200ms delay. The trigger focuses itself on click so the tooltip is reachable on touch.",
+        "trigger": "Hover me",
+        "content": "Tooltips take children as their content"
+      }
+    }
+  },
+  "ariaLabels": {
+    "close_menu": "Close menu",
+    "open_settings_page": "Open settings page",
+    "switch_to_dark_mode": "Switch to dark mode",
+    "switch_to_light_mode": "Switch to light mode",
+    "language": "Language {{language}}",
+    "accent": "Accent {{accent}}",
+    "close": "Close",
+    "menu": "Menu",
+    "dialog": "Dialog",
+    "skip_to_content": "Skip to content",
+    "drag_to_reorder": "Drag to reorder",
+    "reorder_announcement": "{{item}} moved to position {{position}} of {{total}}",
+    "rounded_primary": "Primary corners {{rounded}}",
+    "rounded_secondary": "Secondary corners {{rounded}}",
+    "reset_rounded_primary": "Reset primary corners",
+    "reset_rounded_secondary": "Reset secondary corners",
+    "menu_side_left": "Open menu from the left",
+    "menu_side_right": "Open menu from the right",
+    "zoom": "Zoom {{size}} pixels",
+    "reset_zoom": "Reset zoom",
+    "notification": "Notification",
+    "notifications": "Notifications ({hotkey})",
+    "drag_instructions": "To pick up an item, press Space or Enter. Move it with the arrow keys, press Space or Enter again to drop it, or Escape to cancel.",
+    "scroll_to_top": "Scroll back to top"
+  },
+  "language": {
+    "en": "English",
+    "de": "German"
+  },
+  "settings": {
+    "title": "Settings",
+    "style": "Style",
+    "theme": "Theme",
+    "dark": "Dark Mode",
+    "light": "Light Mode",
+    "system": "System",
+    "accent": "Accent",
+    "red": "Red",
+    "orange": "Orange",
+    "amber": "Amber",
+    "yellow": "Yellow",
+    "lime": "Lime",
+    "green": "Green",
+    "emerald": "Emerald",
+    "teal": "Teal",
+    "cyan": "Cyan",
+    "sky": "Sky",
+    "blue": "Blue",
+    "indigo": "Indigo",
+    "violet": "Violet",
+    "purple": "Purple",
+    "fuchsia": "Fuchsia",
+    "pink": "Pink",
+    "rose": "Rose",
+    "slate": "Slate",
+    "gray": "Gray",
+    "zinc": "Zinc",
+    "neutral": "Neutral",
+    "stone": "Stone",
+    "mauve": "Mauve",
+    "olive": "Olive",
+    "mist": "Mist",
+    "taupe": "Taupe",
+    "eagle": "Eagle",
+    "kelly": "Kelly",
+    "flyer": "Flyer",
+    "phantom": "Phantom",
+    "phillie": "Phillie",
+    "maroon": "Maroon",
+    "sixer": "Sixer",
+    "language": "Language",
+    "roundedPrimary": "Primary Corners",
+    "roundedSecondary": "Secondary Corners",
+    "menuSide": "Menu Side",
+    "zoom": "Zoom",
+    "highContrast": "High Contrast",
+    "on": "On",
+    "off": "Off",
+    "side": {
+      "left": "Left",
+      "right": "Right"
+    },
+    "rounded": {
+      "none": "None",
+      "xs": "Extra Small",
+      "sm": "Small",
+      "md": "Medium",
+      "lg": "Large",
+      "xl": "Extra Large",
+      "2xl": "2X Large",
+      "3xl": "3X Large",
+      "4xl": "4X Large"
+    }
+  }
+}

@@ -1,0 +1,87 @@
+@import "tailwindcss" theme(static) source(none);
+@import "tw-animate-css";
+@import "../../src/style/theme.css";
+
+/* The playground's own files. brucks's theme scans brucks's source itself. */
+@source "./";
+
+/* The apps load these through next/font; index.html links them. */
+@theme {
+  --font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+  --font-asimovian: "Asimovian", sans-serif;
+  --font-metal-mania: "Metal Mania", serif;
+}
+
+/* bruck's base layer (globals.css); the `*` border/outline rule comes with brucks's theme. */
+@layer base {
+  /* No overflow-hidden on html or body: `main` is the scroller (bruck: Firefox Android toolbar fix). */
+  body {
+    @apply bg-background text-foreground h-dvh antialiased;
+  }
+
+  html {
+    @apply font-sans h-dvh overscroll-none;
+    font-size: var(--zoom);
+  }
+}
+
+/* The demo code block: VS Code's Light+ and Dark+ editor colors. */
+:root {
+  --code-background: #f4f4f5;
+  --code-foreground: #000000;
+  --code-tag-bracket: #800000;
+  --code-tag: #800000;
+  --code-component: #267f99;
+  --code-attribute: #e50000;
+  --code-string: #a31515;
+  --code-number: #098658;
+  --code-keyword: #0000ff;
+  --code-control: #af00db;
+  --code-function: #795e26;
+  --code-variable: #001080;
+  --code-comment: #008000;
+  --code-bracket-1: #0431fa;
+  --code-bracket-2: #319331;
+  --code-bracket-3: #7b3814;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    --code-background: #1e1e1e;
+    --code-foreground: #d4d4d4;
+    --code-tag-bracket: #808080;
+    --code-tag: #569cd6;
+    --code-component: #4ec9b0;
+    --code-attribute: #9cdcfe;
+    --code-string: #ce9178;
+    --code-number: #b5cea8;
+    --code-keyword: #569cd6;
+    --code-control: #c586c0;
+    --code-function: #dcdcaa;
+    --code-variable: #9cdcfe;
+    --code-comment: #6a9955;
+    --code-bracket-1: #ffd700;
+    --code-bracket-2: #da70d6;
+    --code-bracket-3: #179fff;
+  }
+}
+
+html.dark {
+  --code-background: #1e1e1e;
+  --code-foreground: #d4d4d4;
+  --code-tag-bracket: #808080;
+  --code-tag: #569cd6;
+  --code-component: #4ec9b0;
+  --code-attribute: #9cdcfe;
+  --code-string: #ce9178;
+  --code-number: #b5cea8;
+  --code-keyword: #569cd6;
+  --code-control: #c586c0;
+  --code-function: #dcdcaa;
+  --code-variable: #9cdcfe;
+  --code-comment: #6a9955;
+  --code-bracket-1: #ffd700;
+  --code-bracket-2: #da70d6;
+  --code-bracket-3: #179fff;
+}
