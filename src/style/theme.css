@@ -4,7 +4,7 @@
 
      @import "tailwindcss" theme(static);
      @import "tw-animate-css";
-     @import "brucks/style/theme.css";
+     @import "@mikebrucker/brucks/style/theme.css";
 
    `theme(static)` is recommended: the `data-accent` ramps below alias Tailwind's own
    palettes through `var(--color-*)`, and static mode guarantees every palette var

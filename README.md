@@ -8,9 +8,9 @@ It has three entry points, one per folder in `src/`:
 
 | Import | Holds | Builds on |
 | --- | --- | --- |
-| `brucks/style` (+ `brucks/style/theme.css`) | the Tailwind theme, `cn`, `Side`, the class recipes, the style settings | nothing |
-| `brucks/ui` (+ `brucks/ui/<file>`) | the components, `BrucksProvider`, the back stack | style |
-| `brucks/blucks` | `AppLayout`, `Header`, `Footer`, the settings kit, `HomeCard`, `ScrollToTopFab`, `useDisclosure`, `useScrollAncestor`, `isKeyOf` | ui, style |
+| `@mikebrucker/brucks/style` (+ `@mikebrucker/brucks/style/theme.css`) | the Tailwind theme, `cn`, `Side`, the class recipes, the style settings | nothing |
+| `@mikebrucker/brucks/ui` (+ `@mikebrucker/brucks/ui/<file>`) | the components, `BrucksProvider`, the back stack | style |
+| `@mikebrucker/brucks/blucks` | `AppLayout`, `Header`, `Footer`, the settings kit, `HomeCard`, `ScrollToTopFab`, `useDisclosure`, `useScrollAncestor`, `isKeyOf` | ui, style |
 
 There is no plain `brucks` import, so everything has exactly one import path.
 `npm run lint` keeps the layers apart: style imports neither ui nor blucks, and ui
@@ -74,26 +74,9 @@ components look the way they do in bruck and grammatik.
 
 ### Install
 
-The app gets a packed copy of brucks, not a symlink. That keeps brucks's own
-`node_modules` (its dev copy of React among them) out of the app, so the app's
-React, Radix and the rest are the only ones loaded.
-
-1. In brucks, run `npm ci` once, and again whenever its dependencies change.
-   npm does not install a directory dependency's devDependencies, and the
-   `prepare` build needs them.
-2. In the app, commit an `.npmrc` with `install-links=true`. Without it, the next
-   plain `npm install` or `npm ci` turns brucks back into a symlink, which Turbopack
-   cannot resolve outside the project root.
-3. In the app, run `npm install ../brucks`.
-4. Add `"brucks": true` to the app's `allowScripts`. npm warns about brucks's
-   `prepare` script, and a future npm will block unreviewed install scripts.
-
-After changing brucks, run `rm -rf node_modules/brucks && npm install` in the app.
-npm treats the same version at the same path as up to date and would keep the
-old build.
-
-`../brucks` has to be checked out next to the app. A CI build that clones only the
-app needs brucks from somewhere else, such as a git dependency or a registry.
+```sh
+npm install @mikebrucker/brucks
+```
 
 ### Styles
 
@@ -103,7 +86,7 @@ Tailwind and tw-animate-css:
 ```css
 @import "tailwindcss" theme(static);
 @import "tw-animate-css";
-@import "brucks/style/theme.css";
+@import "@mikebrucker/brucks/style/theme.css";
 ```
 
 `theme(static)` is recommended. The accent ramps alias Tailwind's own palettes,
@@ -151,19 +134,19 @@ layer.
 ### Components
 
 ```tsx
-import { Button, Modal } from "brucks/ui";
-import { Button } from "brucks/ui/button";
+import { Button, Modal } from "@mikebrucker/brucks/ui";
+import { Button } from "@mikebrucker/brucks/ui/button";
 ```
 
 Every component also has its own entry, named like the app file it came from
-(`brucks/ui/alertDialog`, `brucks/ui/toggle-group`, ...), so `@/components/ui/x` maps
-to `brucks/ui/x`. `cn` comes from `brucks/style`.
+(`@mikebrucker/brucks/ui/alertDialog`, `@mikebrucker/brucks/ui/toggle-group`, ...), so `@/components/ui/x` maps
+to `@mikebrucker/brucks/ui/x`. `cn` comes from `@mikebrucker/brucks/style`.
 
 ### Labels
 
 The components ship no translations. Their screen reader labels default to
-English and are replaced through `BrucksProvider` from `brucks/ui`, usually inside
-the app's i18n provider. The one provider also names `brucks/blucks`'s
+English and are replaced through `BrucksProvider` from `@mikebrucker/brucks/ui`, usually inside
+the app's i18n provider. The one provider also names `@mikebrucker/brucks/blucks`'s
 `ScrollToTopFab` (`scrollToTop`) and `AppLayout`'s skip link (`skipToContent`),
 and `menu` names `Drawer`:
 
@@ -194,11 +177,11 @@ take a `title` for their screen reader name, in place of the "menu" and
 ### Android back button
 
 `Modal`, `Drawer`, `AlertDialog`, `Popover` and `Select` register themselves with
-`useCloseOnBack` while open. An app's back button handler calls `closeTopmost()` from `brucks/ui` to
+`useCloseOnBack` while open. An app's back button handler calls `closeTopmost()` from `@mikebrucker/brucks/ui` to
 close the one on top. It has to be brucks's own export, since the open overlays
 are tracked in that module.
 
-### Style settings (`brucks/style`)
+### Style settings (`@mikebrucker/brucks/style`)
 
 `Themes`, `Accents`, `RoundedCorners`, `RoundedTargets` and `Zooms` (with their
 types and the `accents`/`roundedCorners` lists) are the options the theme
@@ -221,11 +204,11 @@ is `system`. The store holding the choices stays in the app; the playground's
 `stores/useStyleStore.ts` and `components/providers/styleInit.tsx` show the
 wiring.
 
-`brucks/style` also has `cn`, `Side`/`Sides` and the class recipes: `chip`,
+`@mikebrucker/brucks/style` also has `cn`, `Side`/`Sides` and the class recipes: `chip`,
 `keyboardButton`, `toggleOn` (a pressed ToggleGroupItem in the accent) and
 `navSelected` (the current page's nav link).
 
-### Blocks (`brucks/blucks`)
+### Blocks (`@mikebrucker/brucks/blucks`)
 
 The blocks of an app, optional: ui and style never need them. Together with the
 style settings they make a full settings page.
