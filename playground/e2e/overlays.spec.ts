@@ -1,4 +1,4 @@
-import { de, en, expect, focusedText, main, open, overlays, test } from "./fixtures";
+import { brucks, en, expect, focusedText, main, open, overlays, test } from "./fixtures";
 
 const demos = en.playground.demos;
 
@@ -116,7 +116,7 @@ test("a Toast closed with its X by mouse still times out the next time", async (
   await expect(toast).toHaveCount(0, { timeout: 4000 });
 });
 
-test("German pages: Toast region, drag instructions and scroll-to-top are translated", async ({
+test("German pages: Toast region, drag instructions, scroll-to-top and Loader are translated", async ({
   page,
 }) => {
   await open(page, "/de/toast");
@@ -126,10 +126,13 @@ test("German pages: Toast region, drag instructions and scroll-to-top are transl
   await open(page, "/de/sortable-list");
   const handle = main(page).locator("[aria-describedby]").first();
   const describedBy = await handle.getAttribute("aria-describedby");
-  await expect(page.locator(`[id="${describedBy}"]`)).toHaveText(de.ariaLabels.drag_instructions);
+  await expect(page.locator(`[id="${describedBy}"]`)).toHaveText(brucks.de.dragInstructions);
   await open(page, "/de/scroll-to-top-fab");
   await expect(main(page).locator('[data-slot="fab"]')).toHaveAttribute(
     "aria-label",
-    de.ariaLabels.scroll_to_top,
+    brucks.de.scrollToTop,
   );
+  await open(page, "/de/loader");
+  await main(page).getByLabel("label", { exact: true }).fill("");
+  await expect(main(page).locator('.loader + [role="status"]')).toHaveText(brucks.de.loading);
 });

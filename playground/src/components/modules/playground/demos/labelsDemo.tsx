@@ -27,6 +27,7 @@ const labelKeys: Array<keyof BrucksLabels> = [
   "dragInstructions",
   "scrollToTop",
   "skipToContent",
+  "loading",
 ];
 
 /** Sample values for the one label that is a function. */

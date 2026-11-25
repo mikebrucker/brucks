@@ -166,9 +166,9 @@
         "placeholder": "Schreib etwas"
       },
       "labels": {
-        "description": "BrucksProvider gibt den Komponenten ihre aria Labels, mit englischen Standardwerten. Die Spielwiese befüllt sie aus ihren Übersetzungen, daher ändert der Wechsel auf Deutsch die rechte Spalte. Ein verschachtelter Provider ergänzt die Standardwerte, nicht den Provider um ihn herum.",
+        "description": "BrucksProvider gibt den Komponenten ihre aria Labels in seiner Sprache, ohne Angabe Englisch. Die Spielwiese übergibt ihre eigene, daher ändert der Wechsel auf Deutsch die rechte Spalte. Ein verschachtelter Provider ergänzt die Standardwerte, nicht den Provider um ihn herum.",
         "key": "Label",
-        "outer": "Provider der Spielwiese, aus i18n befüllt",
+        "outer": "Provider der Spielwiese, in ihrer Sprache",
         "nested": "Verschachtelter Provider: nur close ist gesetzt",
         "close_override": "Ausblenden",
         "close_hint": "Wird an einem verschachtelten BrucksProvider gesetzt. Alle anderen Labels darin fallen auf Englisch zurück.",
@@ -178,7 +178,7 @@
       "loader": {
         "description": "Animierte Balken aus einem einfachen Stylesheet. Gibt geschlossen null zurück, label ist sein Status für Screenreader, und onClick tauscht den Wrapper gegen einen Button. Die Vorschau-Box darunter ist ein Containing Block, daher deckt ein fullScreen Loader die Box statt der Seite ab.",
         "label": "Setlist wird geladen",
-        "label_hint": "Status für Screenreader, in der Sprache der Seite angesagt. Leer heißt brucks' englisches „Loading“.",
+        "label_hint": "Status für Screenreader, in der Sprache der Seite angesagt. Leer heißt brucks' eigener, in der Sprache des BrucksProvider.",
         "on_click_hint": "Macht den Wrapper zu einem Button. Hier schließt ein Klick den Loader."
       },
       "modal": {
@@ -306,12 +306,7 @@
     "switch_to_light_mode": "In den Hellmodus wechseln",
     "language": "Sprache {{language}}",
     "accent": "Akzent {{accent}}",
-    "close": "Schließen",
     "menu": "Menü",
-    "dialog": "Dialog",
-    "skip_to_content": "Zum Inhalt springen",
-    "drag_to_reorder": "Zum Umsortieren ziehen",
-    "reorder_announcement": "{{item}} auf Position {{position}} von {{total}} verschoben",
     "rounded_primary": "Primäre Ecken {{rounded}}",
     "rounded_secondary": "Sekundäre Ecken {{rounded}}",
     "reset_rounded_primary": "Primäre Ecken zurücksetzen",
@@ -319,11 +314,7 @@
     "menu_side_left": "Menü von links öffnen",
     "menu_side_right": "Menü von rechts öffnen",
     "zoom": "Zoom {{size}} Pixel",
-    "reset_zoom": "Zoom zurücksetzen",
-    "notification": "Benachrichtigung",
-    "notifications": "Benachrichtigungen ({hotkey})",
-    "drag_instructions": "Drück die Leertaste oder Enter, um ein Element anzuheben. Beweg es mit den Pfeiltasten und drück die Leertaste oder Enter erneut, um es abzulegen, oder Escape, um abzubrechen.",
-    "scroll_to_top": "Zurück nach oben scrollen"
+    "reset_zoom": "Zoom zurücksetzen"
   },
   "language": {
     "en": "Englisch",

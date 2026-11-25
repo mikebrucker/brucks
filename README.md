@@ -144,35 +144,23 @@ to `@mikebrucker/brucks/ui/x`. `cn` comes from `@mikebrucker/brucks/style`.
 
 ### Labels
 
-The components ship no translations. Their screen reader labels default to
-English and are replaced through `BrucksProvider` from `@mikebrucker/brucks/ui`, usually inside
-the app's i18n provider. The one provider also names `@mikebrucker/brucks/blucks`'s
-`ScrollToTopFab` (`scrollToTop`) and `AppLayout`'s skip link (`skipToContent`),
-and `menu` names `Drawer`:
+The components' screen reader labels come in English and German.
+`BrucksProvider` from `@mikebrucker/brucks/ui` sets the language (`"en"` or
+`"de"`) for everything inside it, English if left out. In a Next app, render it
+in the `[lang]` layout, so `loading.tsx` gets it too:
 
 ```tsx
-<BrucksProvider
-  labels={{
-    close: t(($) => $.ariaLabels.close),
-    dialog: t(($) => $.ariaLabels.dialog),
-    menu: t(($) => $.ariaLabels.menu),
-    dragToReorder: t(($) => $.ariaLabels.drag_to_reorder),
-    reorderAnnouncement: (values) => t(($) => $.ariaLabels.reorder_announcement, values),
-    notification: t(($) => $.ariaLabels.notification),
-    notifications: t(($) => $.ariaLabels.notifications), // keep "{hotkey}" in the text
-    dragInstructions: t(($) => $.ariaLabels.drag_instructions),
-    scrollToTop: t(($) => $.ariaLabels.scroll_to_top),
-    skipToContent: t(($) => $.ariaLabels.skip_to_content),
-  }}
->
-  {children}
-</BrucksProvider>
+<BrucksProvider language={lang}>{children}</BrucksProvider>
 ```
 
-`Loader` renders in Server Components, which can't read the provider, so it
-takes its screen reader text as a `label` prop instead. `Drawer` and `Modal`
-take a `title` for their screen reader name, in place of the "menu" and
-"dialog" labels.
+`labels` replaces single ones (the keys of `BrucksLabels`), for the app's own
+wording or a language brucks doesn't speak; the rest come from `language`. A
+nested provider starts from its own `language`, not from the provider around it.
+The one provider also names `@mikebrucker/brucks/blucks`'s `ScrollToTopFab`
+(`scrollToTop`), `AppLayout`'s skip link (`skipToContent`) and `Loader`'s status
+(`loading`), and `menu` names `Drawer`. `Drawer` and `Modal` take a `title` for
+their screen reader name, in place of the "menu" and "dialog" labels, and
+`Loader` a `label` in place of "loading".
 
 ### Android back button
 

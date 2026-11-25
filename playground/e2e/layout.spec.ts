@@ -1,5 +1,5 @@
 import { websiteTitle } from "../src/i18n/config";
-import { de, en, expect, main, open, test } from "./fixtures";
+import { brucks, en, expect, main, open, test } from "./fixtures";
 
 const demos = en.playground.demos;
 
@@ -7,7 +7,7 @@ test("AppLayout: the skip link shows once focused, translated, and moves focus t
   page,
 }) => {
   await open(page, "/de/button");
-  const skipLink = page.getByRole("link", { name: de.ariaLabels.skip_to_content, exact: true });
+  const skipLink = page.getByRole("link", { name: brucks.de.skipToContent, exact: true });
   await page.keyboard.press("Tab");
   await expect(skipLink).toBeFocused();
   expect((await skipLink.boundingBox())?.width).toBeGreaterThan(1);

@@ -53,7 +53,7 @@ function keepCssImports(): Plugin {
 /**
  * The compiler only runs on "use client" modules. Its output imports `react/compiler-runtime`,
  * which throws under the react-server condition, so a module without the directive (Button,
- * Chip, Loader, ...) has to stay plain to remain renderable in a Server Component. Next treats
+ * Chip, HomeCard, ...) has to stay plain to remain renderable in a Server Component. Next treats
  * app code the same way: it never runs the compiler on server code.
  */
 const clientCompiler = reactCompilerPreset();

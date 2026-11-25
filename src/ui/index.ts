@@ -28,5 +28,5 @@ export { Toggle, toggleVariants } from "~/ui/components/toggle";
 export { ToggleGroup, ToggleGroupItem } from "~/ui/components/toggle-group";
 export { Tooltip } from "~/ui/components/tooltip";
 export { closeTopmost, useCloseOnBack } from "~/ui/hooks/useCloseOnBack";
-export { type BrucksLabels, defaultLabels } from "~/ui/lib/defaultLabels";
+export { type BrucksLabels, type BrucksLanguage, defaultLabels } from "~/ui/lib/defaultLabels";
 export { BrucksProvider, useBrucksLabels } from "~/ui/lib/labels";

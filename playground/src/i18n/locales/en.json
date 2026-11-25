@@ -166,9 +166,9 @@
         "placeholder": "Type something"
       },
       "labels": {
-        "description": "BrucksProvider hands the components their aria labels, with English defaults. The playground maps them from its translations, so switching to German changes the right column. A nested provider merges with the defaults, not with the provider around it.",
+        "description": "BrucksProvider hands the components their aria labels in its language, English if left out. The playground passes its own, so switching to German changes the right column. A nested provider merges with the defaults, not with the provider around it.",
         "key": "Label",
-        "outer": "The playground's provider, mapped from i18n",
+        "outer": "The playground's provider, in its language",
         "nested": "Nested provider: only close is set",
         "close_override": "Dismiss",
         "close_hint": "Set on a nested BrucksProvider. Every other label in there falls back to English.",
@@ -178,7 +178,7 @@
       "loader": {
         "description": "Animated bars from a plain stylesheet. Returns null while closed, label is its screen reader status, and passing onClick swaps the wrapper for a button. The preview box below is a containing block, so a fullScreen loader covers the box instead of the page.",
         "label": "Loading the setlist",
-        "label_hint": "Screen reader status, announced in the page's language. Empty means brucks's English “Loading”.",
+        "label_hint": "Screen reader status, announced in the page's language. Empty means brucks's own, in BrucksProvider's language.",
         "on_click_hint": "Turns the wrapper into a button. Here a click closes the loader."
       },
       "modal": {
@@ -306,12 +306,7 @@
     "switch_to_light_mode": "Switch to light mode",
     "language": "Language {{language}}",
     "accent": "Accent {{accent}}",
-    "close": "Close",
     "menu": "Menu",
-    "dialog": "Dialog",
-    "skip_to_content": "Skip to content",
-    "drag_to_reorder": "Drag to reorder",
-    "reorder_announcement": "{{item}} moved to position {{position}} of {{total}}",
     "rounded_primary": "Primary corners {{rounded}}",
     "rounded_secondary": "Secondary corners {{rounded}}",
     "reset_rounded_primary": "Reset primary corners",
@@ -319,11 +314,7 @@
     "menu_side_left": "Open menu from the left",
     "menu_side_right": "Open menu from the right",
     "zoom": "Zoom {{size}} pixels",
-    "reset_zoom": "Reset zoom",
-    "notification": "Notification",
-    "notifications": "Notifications ({hotkey})",
-    "drag_instructions": "To pick up an item, press Space or Enter. Move it with the arrow keys, press Space or Enter again to drop it, or Escape to cancel.",
-    "scroll_to_top": "Scroll back to top"
+    "reset_zoom": "Reset zoom"
   },
   "language": {
     "en": "English",

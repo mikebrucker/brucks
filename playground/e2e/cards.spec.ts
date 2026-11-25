@@ -1,4 +1,4 @@
-import { en, expect, main, open, sidebar, test } from "./fixtures";
+import { brucks, en, expect, main, open, sidebar, test } from "./fixtures";
 
 const demos = en.playground.demos;
 
@@ -187,7 +187,7 @@ test("ScrollToTopFab: shows once its box has scrolled, and climbs back up", asyn
   const fabCard = main(page);
   const box = fabCard.getByRole("region", { name: demos.scroll_to_top_fab.region });
   const fab = fabCard.locator('[data-slot="fab"]');
-  await expect(fab).toHaveAttribute("aria-label", en.ariaLabels.scroll_to_top);
+  await expect(fab).toHaveAttribute("aria-label", brucks.en.scrollToTop);
   // Running, not just named: an animation whose keyframes never arrived doesn't start.
   await expect
     .poll(() =>

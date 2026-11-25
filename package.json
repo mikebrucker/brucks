@@ -1,7 +1,7 @@
 {
   "name": "@mikebrucker/brucks",
-  "version": "0.1.1",
-  "description": "Shared React UI components for bruck and grammatik",
+  "version": "0.1.2",
+  "description": "builds `brucks`'s Brucks with blucks and brui bromponents;",
   "homepage": "https://github.com/mikebrucker/brucks",
   "license": "MIT",
   "type": "module",

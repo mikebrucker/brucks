@@ -1,19 +1,26 @@
 "use client";
 
 import { createContext, type ReactNode, useContext } from "react";
-import { type BrucksLabels, defaultLabels } from "~/ui/lib/defaultLabels";
+import {
+  type BrucksLabels,
+  type BrucksLanguage,
+  defaultLabels,
+  translations,
+} from "~/ui/lib/defaultLabels";
 
 const LabelsContext = createContext<BrucksLabels>(defaultLabels);
 
 type BrucksProviderProps = {
-  /** Any label left out falls back to the English default. */
+  /** The language of brucks's own labels; English if left out. */
+  language?: BrucksLanguage;
+  /** Any label left out comes from `language`. */
   labels?: Partial<BrucksLabels>;
   children: ReactNode;
 };
 
-export function BrucksProvider({ labels, children }: BrucksProviderProps) {
+export function BrucksProvider({ language = "en", labels, children }: BrucksProviderProps) {
   return (
-    <LabelsContext.Provider value={{ ...defaultLabels, ...labels }}>
+    <LabelsContext.Provider value={{ ...translations[language], ...labels }}>
       {children}
     </LabelsContext.Provider>
   );

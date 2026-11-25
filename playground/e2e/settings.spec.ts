@@ -1,5 +1,5 @@
 import type { Page } from "@playwright/test";
-import { de, en, expect, main, open, sidebar, test } from "./fixtures";
+import { brucks, de, en, expect, main, open, sidebar, test } from "./fixtures";
 
 const readStyle = (page: Page) =>
   page.evaluate(() => {
@@ -104,6 +104,6 @@ test("switching language keeps the page and translates brucks's own labels", asy
 
   await main(page).getByRole("button", { name: de.playground.demos.modal.trigger }).click();
   await expect(
-    page.getByRole("dialog").locator(`button[aria-label="${de.ariaLabels.close}"]`),
+    page.getByRole("dialog").locator(`button[aria-label="${brucks.de.close}"]`),
   ).toHaveCount(1);
 });

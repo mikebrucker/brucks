@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { test as base, expect, type Page } from "@playwright/test";
+import { translations as brucks } from "../../src/ui/lib/defaultLabels";
 import de from "../src/i18n/locales/de.json" with { type: "json" };
 import en from "../src/i18n/locales/en.json" with { type: "json" };
 
@@ -48,4 +49,4 @@ export const focusedText = (page: Page) =>
     () => document.activeElement?.textContent?.trim() || document.activeElement?.tagName,
   );
 
-export { de, en, expect };
+export { brucks, de, en, expect };

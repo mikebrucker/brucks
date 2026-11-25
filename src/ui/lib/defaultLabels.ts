@@ -1,7 +1,7 @@
 /**
  * The words the components speak for themselves - screen reader names and
- * announcements. The library ships no translations, so an app hands its own in
- * through `BrucksProvider`, usually straight from its i18n `t`.
+ * announcements. brucks ships them in English and German: `BrucksProvider` picks
+ * the language, and its `labels` replace single ones.
  *
  * Kept out of the "use client" provider module, so a Server Component reading the
  * defaults gets the object rather than a client reference.
@@ -23,6 +23,8 @@ export type BrucksLabels = {
   scrollToTop: string;
   /** AppLayout's skip link to `main`. */
   skipToContent: string;
+  /** Loader's status, unless it gets a `label`. */
+  loading: string;
 };
 
 export const defaultLabels: BrucksLabels = {
@@ -38,4 +40,26 @@ export const defaultLabels: BrucksLabels = {
     "To pick up an item, press Space or Enter. Move it with the arrow keys, press Space or Enter again to drop it, or Escape to cancel.",
   scrollToTop: "Scroll back to top",
   skipToContent: "Skip to content",
+  loading: "Loading",
 };
+
+export const translations = {
+  en: defaultLabels,
+  de: {
+    close: "Schließen",
+    dialog: "Dialog",
+    menu: "Menü",
+    dragToReorder: "Zum Umsortieren ziehen",
+    reorderAnnouncement: ({ item, position, total }) =>
+      `${item} auf Position ${position} von ${total} verschoben`,
+    notification: "Benachrichtigung",
+    notifications: "Benachrichtigungen ({hotkey})",
+    dragInstructions:
+      "Drück die Leertaste oder Enter, um ein Element anzuheben. Beweg es mit den Pfeiltasten und drück die Leertaste oder Enter erneut, um es abzulegen, oder Escape, um abzubrechen.",
+    scrollToTop: "Zurück nach oben scrollen",
+    skipToContent: "Zum Inhalt springen",
+    loading: "Wird geladen",
+  },
+} satisfies Record<string, BrucksLabels>;
+
+export type BrucksLanguage = keyof typeof translations;
