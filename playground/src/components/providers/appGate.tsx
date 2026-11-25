@@ -1,6 +1,6 @@
 "use client";
 
-import { Loader } from "brucks/ui";
+import { Loader } from "brucks/blucks";
 import { useLanguageStore } from "@/stores/useLanguageStore";
 import { useStyleStore } from "@/stores/useStyleStore";
 

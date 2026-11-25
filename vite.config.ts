@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import { dirname, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import babel from "@rolldown/plugin-babel";
 import react, { reactCompilerPreset } from "@vitejs/plugin-react";
@@ -28,6 +29,28 @@ function emitTheme(): Plugin {
 }
 
 /**
+ * A component's `import "x.css"` stays in dist, with the file copied next to it, so the app's
+ * bundler loads it with the component. Library mode would bundle it away and drop the import.
+ */
+function keepCssImports(): Plugin {
+  return {
+    name: "brucks:keep-css-imports",
+    enforce: "pre",
+    async resolveId(source, importer) {
+      if (!importer || !source.endsWith(".css")) return null;
+      const resolved = await this.resolve(source, importer, { skipSelf: true });
+      if (!resolved) return null;
+      this.emitFile({
+        type: "asset",
+        fileName: relative("src", resolved.id),
+        source: readFileSync(resolved.id, "utf8"),
+      });
+      return { id: `./${relative(dirname(importer), resolved.id)}`, external: true };
+    },
+  };
+}
+
+/**
  * The compiler only runs on "use client" modules. Its output imports `react/compiler-runtime`,
  * which throws under the react-server condition, so a module without the directive (Button,
  * Chip, Loader, ...) has to stay plain to remain renderable in a Server Component. Next treats
@@ -37,7 +60,7 @@ const clientCompiler = reactCompilerPreset();
 clientCompiler.rolldown.filter = { code: /^\s*["']use client["']/ };
 
 export default defineConfig({
-  plugins: [react(), babel({ presets: [clientCompiler] }), emitTheme()],
+  plugins: [react(), babel({ presets: [clientCompiler] }), emitTheme(), keepCssImports()],
   resolve: { alias: { "~": fileURLToPath(new URL("./src", import.meta.url)) } },
   build: {
     // The three entry points; blucks builds on ui and style, ui on style.

@@ -177,12 +177,25 @@ test("HomeCard: asChild puts the card into its link, else it is a button", async
   await expect(homeCard.locator("output")).toHaveText("onClick ×1");
 });
 
+test("Loader's bars come from its own stylesheet", async ({ page }) => {
+  await open(page, "/en/loader");
+  await expect(main(page).locator(".loader")).toHaveCSS("animation-name", "musicBounce");
+});
+
 test("ScrollToTopFab: shows once its box has scrolled, and climbs back up", async ({ page }) => {
   await open(page, "/en/scroll-to-top-fab");
   const fabCard = main(page);
   const box = fabCard.getByRole("region", { name: demos.scroll_to_top_fab.region });
   const fab = fabCard.locator('[data-slot="fab"]');
   await expect(fab).toHaveAttribute("aria-label", en.ariaLabels.scroll_to_top);
+  // Running, not just named: an animation whose keyframes never arrived doesn't start.
+  await expect
+    .poll(() =>
+      fab
+        .locator("svg")
+        .evaluate((icon) => icon.getAnimations().map((a) => (a as CSSAnimation).animationName)),
+    )
+    .toEqual(["flap"]);
   await expect(fab).toHaveAttribute("data-visible", "false");
 
   await box.evaluate((element) => element.scrollTo({ top: element.scrollHeight }));

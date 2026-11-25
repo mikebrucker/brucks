@@ -2,6 +2,7 @@
 
 import { FlyingHumanIcon } from "@hugeicons/core-free-icons";
 import { type ComponentProps, useEffect, useRef, useState } from "react";
+import "~/blucks/components/scrollToTopFab.css";
 import { useScrollAncestor } from "~/blucks/hooks/useScrollAncestor";
 import { cn } from "~/style/utils";
 import { Fab } from "~/ui/components/fab";
@@ -151,7 +152,10 @@ function ScrollToTopFab({
     >
       <AppIcon
         icon={icon}
-        className={cn(animate && "animate-flap", icon === FlyingHumanIcon && "-rotate-25")}
+        className={cn(
+          animate && "animate-[flap_1s_ease-in-out_infinite]",
+          icon === FlyingHumanIcon && "-rotate-25",
+        )}
       />
     </Fab>
   );

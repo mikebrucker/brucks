@@ -9,7 +9,6 @@ export { Fab, fabVariants } from "~/ui/components/fab";
 export { Form, FormControl, FormField, FormLabel, FormMessage } from "~/ui/components/form";
 export { AppIcon } from "~/ui/components/icon";
 export { Input, inputVariants } from "~/ui/components/input";
-export { default as Loader } from "~/ui/components/loader";
 export { Modal, useModalCloseIcon } from "~/ui/components/modal";
 export { Note } from "~/ui/components/note";
 export { Popover, PopoverClose } from "~/ui/components/popover";

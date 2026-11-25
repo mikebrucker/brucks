@@ -1,4 +1,5 @@
 export { HomeCard, type HomeCardProps } from "~/blucks/components/homeCard";
+export { Loader } from "~/blucks/components/loader";
 export { ScrollToTopFab } from "~/blucks/components/scrollToTopFab";
 export { SettingsPickerModal } from "~/blucks/components/settingsPickerModal";
 export { SettingsRow } from "~/blucks/components/settingsRow";

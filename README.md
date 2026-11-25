@@ -10,7 +10,7 @@ It has three entry points, one per folder in `src/`:
 | --- | --- | --- |
 | `@mikebrucker/brucks/style` (+ `@mikebrucker/brucks/style/theme.css`) | the Tailwind theme, `cn`, `Side`, the class recipes, the style settings | nothing |
 | `@mikebrucker/brucks/ui` (+ `@mikebrucker/brucks/ui/<file>`) | the components, `BrucksProvider`, the back stack | style |
-| `@mikebrucker/brucks/blucks` | `AppLayout`, `Header`, `Footer`, the settings kit, `HomeCard`, `ScrollToTopFab`, `useDisclosure`, `useScrollAncestor`, `isKeyOf` | ui, style |
+| `@mikebrucker/brucks/blucks` | `AppLayout`, `Header`, `Footer`, the settings kit, `HomeCard`, `Loader`, `ScrollToTopFab`, `useDisclosure`, `useScrollAncestor`, `isKeyOf` | ui, style |
 
 There is no plain `brucks` import, so everything has exactly one import path.
 `npm run lint` keeps the layers apart: style imports neither ui nor blucks, and ui
@@ -101,8 +101,8 @@ The theme provides:
   `html.high-contrast`, `html[data-accent]`)
 - the `dark` and `hc` variants
 - the stacking layers (see below)
-- the drawer, collapsible and flap keyframes (`animate-flap`)
-- the `safe-area-y` utility and the loader
+- the drawer and collapsible keyframes
+- the `safe-area-y` utility
 - a base rule giving every element `border-border` and `outline-ring`
 - a reduced-motion rule: with reduced motion on, every animation and transition
   finishes at once
@@ -211,7 +211,9 @@ wiring.
 ### Blocks (`@mikebrucker/brucks/blucks`)
 
 The blocks of an app, optional: ui and style never need them. Together with the
-style settings they make a full settings page.
+style settings they make a full settings page. Their own CSS comes with them:
+`Loader` and `ScrollToTopFab` import the `.css` file next to them, which the app's
+bundler loads along with the component, so the theme carries none of it.
 
 - `AppLayout` frames every page: a skip link, the `header`, `main` as the one
   scroller, with the page in a centered column, an optional `sidebar` beside it
@@ -264,6 +266,8 @@ style settings they make a full settings page.
   ```
 
   Without `asChild` it is a button that runs `onClick`.
+- `Loader` draws bouncing bars in the text color; `fullScreen` centers them over
+  the page.
 - `ScrollToTopFab` scrolls its nearest scrolling ancestor to the top. It fades in
   after `screensBeforeVisible` screen heights; `position="inline"` keeps it in
   the flow, always shown. Its name is the `scrollToTop` label. Pressed from the

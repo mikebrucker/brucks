@@ -1,0 +1,9 @@
+@keyframes flap {
+  0%,
+  100% {
+    rotate: -25deg;
+  }
+  50% {
+    rotate: -15deg;
+  }
+}

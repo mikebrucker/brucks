@@ -1,7 +1,7 @@
 "use client";
 
+import { Loader } from "brucks/blucks";
 import { Accents, cn } from "brucks/style";
-import { Loader } from "brucks/ui";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { DemoCard } from "@/components/modules/playground/demoCard";

@@ -1,3 +1,4 @@
+import "~/blucks/components/loader.css";
 import { cn } from "~/style/utils";
 
 type LoaderProps = {
@@ -14,14 +15,7 @@ type LoaderProps = {
   onClick?: () => void;
 };
 
-export default function Loader({
-  isOpen,
-  className,
-  fullScreen,
-  transparentBg,
-  label,
-  onClick,
-}: LoaderProps) {
+function Loader({ isOpen, className, fullScreen, transparentBg, label, onClick }: LoaderProps) {
   if (!isOpen) return null;
 
   const backdropClassName = !transparentBg ? "bg-black/50" : null;
@@ -55,3 +49,5 @@ export default function Loader({
     </div>
   );
 }
+
+export { Loader };
