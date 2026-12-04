@@ -37,6 +37,8 @@ type HomeCardProps = VariantProps<typeof homeCardVariants> & {
   description?: string;
   icon: IconSvgElement;
   iconClassName?: string;
+  /** Sits in the top right corner, level with the title. */
+  titleBadge?: ReactNode;
   /** Sits in the bottom right corner, level with the media. */
   badge?: ReactNode;
   media?: ReactNode;
@@ -52,6 +54,7 @@ function HomeCard({
   description,
   icon,
   iconClassName,
+  titleBadge,
   badge,
   media,
   size = "default",
@@ -66,6 +69,7 @@ function HomeCard({
           className={cn("size-6 shrink-0 text-theme-600", iconClassName)}
         />
         <h2 className={cn("text-lg font-bold leading-tight", titleClassName)}>{title}</h2>
+        {titleBadge ? <div className="ml-auto shrink-0 self-start">{titleBadge}</div> : null}
       </div>
       {description ? (
         <p className="text-sm text-muted-foreground whitespace-pre-wrap">{description}</p>

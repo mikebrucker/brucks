@@ -30,6 +30,7 @@ function HomeCardDemo() {
   const [asChild, setAsChild] = useState(true);
   const [title, setTitle] = useDemoState(t(($) => $.playground.demos.home_card.title));
   const [description, setDescription] = useDemoState(t(($) => $.playground.demos.home_card.text));
+  const [showTitleBadge, setShowTitleBadge] = useState(false);
   const [showBadge, setShowBadge] = useState(false);
   const [showMedia, setShowMedia] = useState(false);
   const [titleClassName, setTitleClassName] = useState("");
@@ -48,6 +49,7 @@ function HomeCardDemo() {
     titleClassName,
     iconClassName,
     className,
+    titleBadge: showTitleBadge ? <Chip text={badge} /> : null,
     badge: showBadge ? <Chip text={badge} /> : null,
     media: showMedia ? <p className={mediaClassName}>{media}</p> : null,
   };
@@ -62,6 +64,7 @@ function HomeCardDemo() {
           title,
           description: description || undefined,
           icon: expr("DashboardSquare01Icon"),
+          titleBadge: showTitleBadge ? jsx("Chip", { text: badge }) : undefined,
           badge: showBadge ? jsx("Chip", { text: badge }) : undefined,
           media: showMedia ? jsx("p", { className: mediaClassName }, media) : undefined,
           onClick: asChild ? undefined : expr("openDashboard"),
@@ -91,6 +94,11 @@ function HomeCardDemo() {
           />
           <DemoText label="title" value={title} onChange={setTitle} stacked />
           <DemoTextArea label="description" value={description} onChange={setDescription} stacked />
+          <DemoSwitch
+            label="titleBadge"
+            checked={showTitleBadge}
+            onCheckedChange={setShowTitleBadge}
+          />
           <DemoSwitch label="badge" checked={showBadge} onCheckedChange={setShowBadge} />
           <DemoSwitch label="media" checked={showMedia} onCheckedChange={setShowMedia} />
           <DemoClassNames
