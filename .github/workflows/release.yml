@@ -1,0 +1,26 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - run: |
+          pkg=$(node -p 'const p = require("./package.json"); p.name + "@" + p.version')
+          if [ -n "$(npm view "$pkg" version)" ]; then
+            echo "$pkg already published, skipping"
+          else
+            npm ci
+            npm publish --access public
+          fi

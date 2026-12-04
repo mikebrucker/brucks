@@ -3,6 +3,10 @@
   "version": "0.1.3",
   "description": "builds `brucks`'s Brucks with blucks and brui bromponents;",
   "homepage": "https://github.com/mikebrucker/brucks",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mikebrucker/brucks.git"
+  },
   "license": "MIT",
   "type": "module",
   "sideEffects": [
