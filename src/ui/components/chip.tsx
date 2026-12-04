@@ -4,7 +4,7 @@ import { cn } from "~/style/utils";
 import { AppIcon } from "~/ui/components/icon";
 
 type ChipProps = {
-  text: string;
+  text?: string;
   prefix?: string;
   icon?: IconSvgElement | string;
   slot?: "start" | "end";
@@ -35,10 +35,12 @@ export function Chip({
   return (
     <span className={cn(chip, className)}>
       {slot === "start" ? iconElement : null}
-      <span>
-        {prefix ? <span className={prefixClassName}>{prefix}</span> : null}
-        {text}
-      </span>
+      {text || prefix ? (
+        <span>
+          {prefix ? <span className={prefixClassName}>{prefix}</span> : null}
+          {text}
+        </span>
+      ) : null}
       {slot === "end" ? iconElement : null}
     </span>
   );
